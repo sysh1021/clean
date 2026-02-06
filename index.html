@@ -3,8 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>푸르고 오피스케어 파트너스 채용</title>
+    <title>세이프티컬처 - 현장 체크리스트 관리</title>
     <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #0f172a;
+            --accent: #22c55e;
+            --muted: #94a3b8;
+            --bg: #f8fafc;
+            --card: #ffffff;
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,521 +22,405 @@
         }
 
         body {
-            font-family: 'Arial', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: "Pretendard", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif;
+            color: var(--secondary);
+            background: var(--bg);
             line-height: 1.6;
-            color: #2d3748;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            min-height: 100vh;
         }
 
         .container {
-            max-width: 800px;
+            max-width: 1200px;
             margin: 0 auto;
-            background: white;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
-            border-radius: 20px;
-            overflow: hidden;
-            margin-top: 2rem;
-            margin-bottom: 2rem;
+            padding: 0 24px;
         }
 
-        .header {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            color: white;
-            text-align: center;
-            padding: 3rem 2rem;
-            position: relative;
-            overflow: hidden;
+        header {
+            background: linear-gradient(135deg, #1e40af, #2563eb, #0ea5e9);
+            color: #fff;
+            padding: 72px 0 96px;
         }
 
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 800;
-            margin-bottom: 0.5rem;
-            position: relative;
-            z-index: 1;
-        }
-
-        .header .subtitle {
-            font-size: 1.25rem;
-            font-weight: 300;
-            opacity: 0.9;
-            position: relative;
-            z-index: 1;
-        }
-
-        .badge {
-            display: inline-block;
-            background: #fbbf24;
-            color: #92400e;
-            padding: 0.5rem 1.5rem;
-            border-radius: 50px;
-            font-weight: 700;
-            font-size: 0.9rem;
-            margin-top: 1rem;
-            position: relative;
-            z-index: 1;
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-        }
-
-        .content {
-            padding: 2rem;
-        }
-
-        .section {
-            margin-bottom: 3rem;
-            border-radius: 15px;
-            padding: 2rem;
-            background: #f8fafc;
-            border: 1px solid #e2e8f0;
-            transition: all 0.3s ease;
-        }
-
-        .section:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-        }
-
-        .section h2 {
-            color: #4f46e5;
-            font-size: 1.75rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
+        .top-nav {
             display: flex;
             align-items: center;
-            gap: 0.75rem;
+            justify-content: space-between;
+            margin-bottom: 48px;
         }
 
-        .icon {
-            font-size: 1.5rem;
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
         }
 
-        .highlight-box {
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            color: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin: 1rem 0;
-            font-weight: 500;
-            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.3);
+        .nav-actions {
+            display: flex;
+            gap: 12px;
         }
 
-        .features {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 1rem;
-            margin: 1.5rem 0;
-        }
-
-        .feature-card {
-            background: white;
-            padding: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
-            border-left: 4px solid #4f46e5;
-            transition: all 0.3s ease;
-        }
-
-        .feature-card:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .feature-card .feature-icon {
-            font-size: 2rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .feature-card h3 {
-            font-size: 1.1rem;
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 20px;
+            border-radius: 999px;
+            border: 1px solid transparent;
             font-weight: 600;
-            color: #4f46e5;
-            margin-bottom: 0.5rem;
+            text-decoration: none;
+            transition: all 0.2s ease;
         }
 
-        .special-highlight {
-            background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);
-            color: #92400e;
-            padding: 1.5rem;
-            border-radius: 10px;
-            margin: 1.5rem 0;
-            font-weight: 600;
-            text-align: center;
-            box-shadow: 0 4px 20px rgba(251, 191, 36, 0.3);
+        .btn-primary {
+            background: #fff;
+            color: var(--primary);
         }
 
-        .proof-image {
-            width: 100%;
-            border-radius: 10px;
-            margin: 1rem 0;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        .btn-primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 10px 20px rgba(15, 23, 42, 0.15);
         }
 
-        .small-images-row {
+        .btn-secondary {
+            border-color: rgba(255, 255, 255, 0.6);
+            color: #fff;
+            background: transparent;
+        }
+
+        .hero {
             display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1rem;
-            margin: 1rem 0;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 32px;
+            align-items: center;
         }
 
-        .small-images-row img {
-            width: 100%;
-            border-radius: 10px;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        .hero h1 {
+            font-size: clamp(2rem, 2.4vw + 1.6rem, 3.2rem);
+            line-height: 1.2;
+            margin-bottom: 18px;
         }
 
-        .attitude-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            margin-bottom: 1.5rem;
-            border-left: 5px solid #4f46e5;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        .hero p {
+            font-size: 1.05rem;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 24px;
         }
 
-        .attitude-card h4 {
-            color: #4f46e5;
-            font-size: 1.3rem;
-            margin-bottom: 1rem;
+        .hero-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 28px;
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
         }
 
-        .attitude-card p {
-            color: #64748b;
-            line-height: 1.8;
-            margin-bottom: 0.5rem;
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 16px;
+            margin-top: 24px;
         }
 
-        .cta-section {
-            background: linear-gradient(135deg, #1f2937 0%, #374151 100%);
-            color: white;
-            padding: 3rem 2rem;
+        .stat-item {
+            background: rgba(15, 23, 42, 0.15);
+            padding: 16px;
+            border-radius: 16px;
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.4rem;
+        }
+
+        main {
+            padding: 72px 0;
+        }
+
+        section {
+            margin-bottom: 64px;
+        }
+
+        .section-title {
+            font-size: 1.9rem;
+            margin-bottom: 12px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 28px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--card);
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.08);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card h3 {
+            margin-bottom: 10px;
+        }
+
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 6px 14px;
+            border-radius: 999px;
+            background: #e0f2fe;
+            color: #0ea5e9;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+
+        .workflow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .workflow-step {
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 16px;
+            border: 1px dashed #cbd5f5;
+        }
+
+        .preview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 14px;
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+        }
+
+        .checklist-item span {
+            font-size: 1.2rem;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, #ecfeff, #dbeafe);
+            padding: 24px;
+            border-radius: 20px;
+            border: 1px solid #bae6fd;
+        }
+
+        .cta {
+            background: var(--secondary);
+            color: #fff;
+            padding: 48px;
+            border-radius: 28px;
             text-align: center;
-            margin: 2rem 0;
-            border-radius: 15px;
         }
 
-        .cta-section h2 {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            color: white;
+        .cta p {
+            color: rgba(255, 255, 255, 0.85);
+            margin: 16px 0 28px;
         }
 
-        .cta-section p {
-            font-size: 1.1rem;
-            opacity: 0.9;
-            line-height: 1.8;
-        }
-
-        .footer {
+        footer {
+            padding: 32px 0 60px;
             text-align: center;
-            padding: 2rem;
-            color: #6b7280;
-            font-size: 1.1rem;
-            font-weight: 500;
+            color: var(--muted);
+            font-size: 0.95rem;
         }
 
         @media (max-width: 768px) {
-            .header h1 {
-                font-size: 2rem;
-            }
-            
-            .header .subtitle {
-                font-size: 1rem;
+            .nav-actions {
+                flex-direction: column;
+                align-items: flex-end;
             }
 
-            .content {
-                padding: 1rem;
-            }
-
-            .section {
-                padding: 1.5rem;
-            }
-
-            .features {
-                grid-template-columns: 1fr;
-            }
-
-            .small-images-row {
-                grid-template-columns: 1fr;
+            .cta {
+                padding: 32px 20px;
             }
         }
     </style>
 </head>
 <body>
-    <div class="container">
-        <header class="header">
-            <h1>💎 푸르고 오피스케어 파트너스 채용</h1>
-            <p class="subtitle">부부가 함께 든든한 내일을 만들어갑니다</p>
-            <div class="badge">👫 부부 파트너 우선 모집</div>
-        </header>
-
-        <div class="content">
-            <!-- 인트로 -->
-            <section class="section">
-                <h2><span class="icon">🌟</span>이제, 푸르고와 함께 든든한 내일을 만들어갈 '부부 파트너'를 찾습니다</h2>
-                
-                <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem;">
-                    대부분의 일은 나이가 들수록 불안해집니다. 수익이 불안정하거나, 영업을 해야 하거나, 혹은 인간관계에서 오는 스트레스 때문이죠. 
-                </p>
-                
-                <div style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%); color: white; padding: 2rem; border-radius: 15px; text-align: center;">
-                    <p style="font-size: 1.3rem; font-weight: 700; margin-bottom: 0.5rem;">푸르고(Prugo)는 다릅니다.</p>
-                    <p style="font-size: 1.1rem; opacity: 0.95;">부부가 함께하기에 가장 완벽하고 안정적인 일자리를 제안합니다.</p>
+    <header>
+        <div class="container">
+            <nav class="top-nav">
+                <div class="logo">SafetyCulture FieldOps</div>
+                <div class="nav-actions">
+                    <a class="btn btn-secondary" href="#features">기능 보기</a>
+                    <a class="btn btn-primary" href="#demo">데모 요청</a>
                 </div>
-            </section>
-
-            <!-- 왜 부부팀인가 -->
-            <section class="section" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #92400e; border: none;">
-                <h2 style="color: #92400e;"><span class="icon" style="color: #92400e;">💎</span>왜 '부부 팀'이어야 하나요?</h2>
-                
-                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.5rem; margin: 1.5rem 0;">
-                    <div style="background: rgba(255,255,255,0.9); padding: 2rem; border-radius: 10px;">
-                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">💰</div>
-                        <h3 style="color: #92400e; margin-bottom: 1rem; font-size: 1.2rem;">압도적인 수익</h3>
-                        <p style="color: #92400e; line-height: 1.7;">
-                            혼자 하면 월 500만 원이지만,<br>
-                            <strong>부부가 함께하면 월 1,000만 원 달성</strong>이 가능합니다.
-                        </p>
-                    </div>
-                    
-                    <div style="background: rgba(255,255,255,0.9); padding: 2rem; border-radius: 10px;">
-                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">🤝</div>
-                        <h3 style="color: #92400e; margin-bottom: 1rem; font-size: 1.2rem;">완벽한 호흡</h3>
-                        <p style="color: #92400e; line-height: 1.7;">
-                            누구보다 서로를 잘 아는 부부이기에<br>
-                            <strong>업무 효율이 극대화</strong>됩니다.
-                        </p>
-                    </div>
-                    
-                    <div style="background: rgba(255,255,255,0.9); padding: 2rem; border-radius: 10px;">
-                        <div style="font-size: 2.5rem; margin-bottom: 0.5rem;">😌</div>
-                        <h3 style="color: #92400e; margin-bottom: 1rem; font-size: 1.2rem;">심리적 안정</h3>
-                        <p style="color: #92400e; line-height: 1.7;">
-                            모르는 사람과 일하는 스트레스가 없습니다.<br>
-                            <strong>조용한 사무실에서 우리끼리 편하게</strong> 일하세요.
-                        </p>
+            </nav>
+            <div class="hero">
+                <div>
+                    <span class="pill">📋 현장 체크리스트 관리 앱</span>
+                    <h1>현장 안전과 품질을 한 번에.<br>세이프티컬처 스타일의 체크리스트 운영을 시작하세요.</h1>
+                    <p>점검 템플릿부터 즉시 보고서, 실시간 담당자 알림까지. 현장 데이터가 자동으로 쌓이고 팀의 개선 포인트가 숫자로 보입니다.</p>
+                    <a class="btn btn-primary" href="#demo">30초 데모 체험</a>
+                </div>
+                <div class="hero-card">
+                    <h2>오늘의 현장 현황</h2>
+                    <p>진행 중 체크리스트, 미조치 항목, 현장별 점수를 한 화면에서 확인합니다.</p>
+                    <div class="stats">
+                        <div class="stat-item">
+                            <strong>128건</strong>
+                            이번 주 완료 점검
+                        </div>
+                        <div class="stat-item">
+                            <strong>92%</strong>
+                            평균 안전 준수율
+                        </div>
+                        <div class="stat-item">
+                            <strong>24분</strong>
+                            평균 점검 소요 시간
+                        </div>
                     </div>
                 </div>
-            </section>
-
-            <!-- 실제 수익 공개 -->
-            <section class="section" style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; border: none;">
-                <h2 style="color: white;"><span class="icon" style="color: #fbbf24;">💰</span>"진짜 이만큼 벌 수 있나요?" (실제 수익 공개)</h2>
-                
-                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px);">
-                    <p style="font-size: 1.2rem; margin-bottom: 2rem; text-align: center; font-weight: 600;">
-                        허황된 숫자가 아닙니다.<br>
-                        <strong style="color: #fbbf24;">이미 함께하고 계신 팀장님들이 증명하고 계십니다.</strong>
-                    </p>
-                    
-                    <img src="https://github.com/sysh1021/r/blob/main/%EC%A7%80%EA%B8%89%EB%AA%85%EC%84%B8%EC%84%9C.png?raw=true" alt="실제 파트너 팀장 지급명세서" class="proof-image" style="border: 3px solid rgba(251,191,36,0.5);">
-                    
-                    <div style="background: rgba(251,191,36,0.2); padding: 1.5rem; border-radius: 10px; margin-top: 2rem; text-align: center; border: 1px solid rgba(251,191,36,0.5);">
-                        <p style="font-size: 1.1rem; font-weight: 600; color: #fbbf24; line-height: 2;">
-                            ✅ <strong>실제 파트너 팀장님 급여: 월 5,122,500원</strong> 지급 완료<br>
-                            (2025년 11월 기준 명세서 확인 가능)<br><br>
-                            ✅ <strong>부부 팀 목표 수익: 월 1,000만 원</strong><br>
-                            (고단가 현장 우선 배정)
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3가지 태도 -->
-            <section class="section">
-                <h2><span class="icon">🤝</span>이런 마음을 가진 부부와 함께하고 싶습니다</h2>
-                
-                <p style="font-size: 1.1rem; margin-bottom: 2rem; color: #64748b; line-height: 1.8;">
-                    푸르고는 기술보다 <strong style="color: #4f46e5;">'태도'</strong>를 더 소중하게 생각합니다.<br>
-                    아래 세 가지만 약속해 주세요!
-                </p>
-
-                <div class="attitude-card">
-                    <h4>1️⃣ "부지런히, 약속된 기준대로 일해요" (실행력)</h4>
-                    <p>
-                        • 설렁설렁 시간만 때우는 것이 아니라, 수익을 높이기 위해 <strong>활기차고 빠르게 움직여</strong> 주실 분을 찾습니다.
-                    </p>
-                    <p>
-                        • 나만의 고집보다는 회사가 정해둔 <strong>꼼꼼한 체크리스트 기준</strong>을 기분 좋게 맞춰주실 분이면 좋겠습니다.
-                    </p>
-                </div>
-
-                <div class="attitude-card">
-                    <h4>2️⃣ "책임감 있게, 서로를 신뢰해요" (신뢰)</h4>
-                    <p>
-                        • 갑작스러운 연락 두절 없이 <strong>맡은 현장을 끝까지 책임지는 태도</strong>가 가장 중요합니다.
-                    </p>
-                    <p>
-                        • 회사가 드리는 보상만큼, 파트너로서 <strong>약속된 업무 결과를 무겁게 생각</strong>하시는 분을 환영합니다.
-                    </p>
-                </div>
-
-                <div class="attitude-card">
-                    <h4>3️⃣ "배우려는 마음으로 함께 성장해요" (성장)</h4>
-                    <p>
-                        • 이전의 개인적인 방식은 잠시 내려놓고, <strong>푸르고만의 효율적인 노하우</strong>를 열린 마음으로 배워주세요.
-                    </p>
-                    <p>
-                        • 단순한 아르바이트가 아니라, <strong>'프로'를 넘어 '마스터'까지 함께 성장</strong>할 미래를 꿈꾸시는 분이면 좋겠습니다.
-                    </p>
-                </div>
-            </section>
-
-            <!-- 3무 정책 -->
-            <section class="section" style="background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%); color: white; border: none;">
-                <h2 style="color: white;"><span class="icon" style="color: #fbbf24;">🛠️</span>푸르고가 약속하는 '3무(無) 정책'</h2>
-                
-                <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; backdrop-filter: blur(10px);">
-                    <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem;">
-                        <h4 style="color: #fbbf24; font-size: 1.2rem; margin-bottom: 1rem;">🚫 영업 부담 NO</h4>
-                        <p style="line-height: 1.8;">
-                            본사에서 직접 딴 고정 현장을 그대로 넘겨드립니다.<br>
-                            여러분은 <strong>현장 관리에만 집중</strong>하세요.
-                        </p>
-                    </div>
-
-                    <div style="background: rgba(255,255,255,0.15); padding: 1.5rem; border-radius: 10px; margin-bottom: 1rem;">
-                        <h4 style="color: #fbbf24; font-size: 1.2rem; margin-bottom: 1rem;">🚫 초기 비용 NO</h4>
-                        <p style="line-height: 1.8;">
-                            청소 장비, 세제, 소모품 등 필요한 모든 것은<br>
-                            <strong>본사에서 100% 무상 지원</strong>합니다.
-                        </p>
-                    </div>
-
-                    <div style="background: rgba(255,191,36,0.25); padding: 1.5rem; border-radius: 10px; border: 2px solid rgba(251,191,36,0.5);">
-                        <h4 style="color: #fbbf24; font-size: 1.2rem; margin-bottom: 1rem;">🚫 경험 걱정 NO</h4>
-                        <p style="line-height: 1.8;">
-                            대표 팀장이 직접 옆에서 <strong>하나부터 열까지 다 알려드립니다</strong>.<br>
-                            성실함만 가지고 오세요.
-                        </p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 교육 프로그램 -->
-            <section class="section">
-                <h2><span class="icon">📚</span>체계적인 교육 시스템</h2>
-                
-                <div style="background: #f0f9ff; padding: 2rem; border-radius: 15px; margin-bottom: 1.5rem; border-left: 4px solid #0ea5e9;">
-                    <h3 style="color: #0369a1; margin-bottom: 1rem; font-size: 1.2rem;">👨‍🏫 대표 팀장이 직접 교육합니다</h3>
-                    <p style="line-height: 1.7; color: #0c4a6e;">
-                        검증된 체계적인 교육으로 누구나 성공할 수 있습니다.
-                    </p>
-                </div>
-
-                <div class="small-images-row">
-                    <img src="https://github.com/sysh1021/r/blob/main/%EA%B5%90%EC%9C%A1%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AA%A8%EC%9E%90%EC%9D%B4%ED%81%AC.png?raw=true" alt="교육 프로그램 1">
-                    <img src="https://github.com/sysh1021/r/blob/main/%EA%B5%90%EC%9C%A1%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AA%A8%EC%9E%90%EC%9D%B4%ED%81%AC%202.png?raw=true" alt="교육 프로그램 2">
-                    <img src="https://github.com/sysh1021/r/blob/main/%EA%B5%90%EC%9C%A1%ED%94%84%EB%A1%9C%EA%B7%B8%EB%9E%A8%20%EB%AA%A8%EC%9E%90%EC%9D%B4%ED%81%AC%203.png?raw=true" alt="교육 프로그램 3">
-                </div>
-
-                <div class="highlight-box" style="margin-top: 1.5rem;">
-                    <strong>🎓 단계별 성장 경로</strong><br>
-                    교육생 → 프로 → 마스터 → 매니저 → 지사장
-                </div>
-            </section>
-
-            <!-- 이런 분들께 -->
-            <section class="section">
-                <h2><span class="icon">🌙</span>이런 분들이라면 꼭 연락 주세요!</h2>
-                
-                <div class="features">
-                    <div class="feature-card">
-                        <div class="feature-icon">💰</div>
-                        <h3>월 1,000만 원 목표</h3>
-                        <p>"둘이 합쳐 월 1,000만 원 이상의 안정적인 수입을 원하는 부부"</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">👴👵</div>
-                        <h3>제2의 인생 설계</h3>
-                        <p>"퇴직 후 제2의 인생을 함께 설계하고 싶은 부부"</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🌙</div>
-                        <h3>스트레스 NO</h3>
-                        <p>"인간관계 스트레스 없이 밤 시간을 활용해 조용히 일하고 싶은 부부"</p>
-                    </div>
-                </div>
-
-                <div style="background: white; padding: 1.5rem; border-radius: 10px; margin-top: 2rem; border-left: 4px solid #4f46e5;">
-                    <strong style="color: #4f46e5;">✅ 필수 조건:</strong> 개인 차량 보유자 (또는 회사 차량 지원 협의)
-                </div>
-            </section>
-
-            <!-- 업무 방식 -->
-            <section class="section">
-                <h2><span class="icon">📍</span>업무 방식 (심플합니다)</h2>
-                
-                <div class="features">
-                    <div class="feature-card">
-                        <div class="feature-icon">🕐</div>
-                        <h3>업무 시간</h3>
-                        <p>19:00 ~ 06:00 사이 (본인의 페이스에 맞춰 유연하게 조정 가능)</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">✨</div>
-                        <h3>업무 내용</h3>
-                        <p>퇴근한 직장인들이 없는 쾌적한 사무실을 관리하는 일입니다. 무거운 짐을 드는 힘든 일보다 꼼꼼함이 더 중요합니다.</p>
-                    </div>
-                    <div class="feature-card">
-                        <div class="feature-icon">🚀</div>
-                        <h3>동반 성장</h3>
-                        <p>단순히 '청소 일'을 하는 것이 아니라, 추후 지사장으로 성장하여 '사업 수익'을 가져갈 수 있는 비전을 드립니다.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 푸르고 약속 -->
-            <div class="cta-section">
-                <h2>💡 푸르고의 약속</h2>
-                <p>
-                    "푸르고는 여러분이 안정적으로 자리 잡을 때까지 끝까지 책임집니다.<br>
-                    <strong>팀장님이 성공해야 저희도 성공하기 때문입니다.</strong>"
-                </p>
             </div>
-
-            <!-- 미팅 신청 -->
-            <section class="section" style="background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%); color: #92400e; border: none;">
-                <h2 style="color: #92400e;"><span class="icon" style="color: #92400e;">📢</span>지금 바로 미팅을 신청하세요!</h2>
-                
-                <div style="background: rgba(255,255,255,0.9); padding: 2rem; border-radius: 15px;">
-                    <p style="font-size: 1.1rem; line-height: 1.8; margin-bottom: 1.5rem; color: #92400e;">
-                        저희는 무분별하게 파트너를 모시지 않습니다.<br>
-                        현재 제공되는 <strong>'교육비 100% 무료'</strong> 혜택과 <strong>'부부 우선 배정'</strong> 기회를 놓치지 마세요.
-                    </p>
-                    <p style="font-size: 1rem; line-height: 1.8; color: #64748b;">
-                        복잡한 절차는 필요 없습니다. 아래 지원서를 작성해 주시면,<br>
-                        저희가 직접 전화를 드려 미팅을 잡아드리겠습니다.
-                    </p>
-                </div>
-            </section>
         </div>
+    </header>
 
-        <!-- 상담 신청 -->
-        <footer class="footer">
-            <div style="background: linear-gradient(135deg, #059669 0%, #047857 100%); color: white; padding: 2rem; border-radius: 15px; margin: 1rem 0;">
-                <h3 style="color: white; margin-bottom: 1rem; font-size: 1.3rem;">📝 상담 신청하기</h3>
-                <p style="font-size: 1.1rem; margin-bottom: 1.5rem; opacity: 0.9;">
-                    <strong style="color: #fbbf24;">👫 부부 파트너 우선 모집</strong>
-                </p>
-                <a href="https://forms.gle/pfm6TBuVHKGd2j4t7" 
-                   target="_blank" 
-                   style="display: inline-block; background: white; color: #047857; padding: 1rem 2rem; border-radius: 50px; text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2);"
-                   onmouseover="this.style.transform='scale(1.05)'; this.style.boxShadow='0 6px 20px rgba(0,0,0,0.3)'"
-                   onmouseout="this.style.transform='scale(1)'; this.style.boxShadow='0 4px 15px rgba(0,0,0,0.2)'">
-                    🚀 상담 신청하기 (클릭)
-                </a>
+    <main>
+        <section id="features">
+            <div class="container">
+                <h2 class="section-title">현장 체크리스트 운영에 필요한 모든 기능</h2>
+                <p class="section-subtitle">세이프티컬처처럼 쉽게 만들고, 현장 담당자가 바로 실행할 수 있는 앱을 제공합니다.</p>
+                <div class="grid-3">
+                    <article class="card">
+                        <h3>체크리스트 템플릿 빌더</h3>
+                        <p>사진, 위치, 필수 입력 조건까지 템플릿에 담아 현장별 표준 프로세스를 유지합니다.</p>
+                    </article>
+                    <article class="card">
+                        <h3>실시간 리마인드 & 승인</h3>
+                        <p>지연된 점검은 자동 알림으로 이어지고, 관리자는 승인/반려로 개선 조치를 즉시 지시합니다.</p>
+                    </article>
+                    <article class="card">
+                        <h3>현장 리포트 자동 생성</h3>
+                        <p>점검 완료와 동시에 PDF/모바일 리포트가 만들어져 협력사 공유가 간편합니다.</p>
+                    </article>
+                    <article class="card">
+                        <h3>이슈 트래킹 보드</h3>
+                        <p>미조치 항목을 담당자/기한별로 모아 개선 진행률을 한눈에 파악합니다.</p>
+                    </article>
+                    <article class="card">
+                        <h3>통합 대시보드</h3>
+                        <p>현장별 점검 점수와 위험 지표를 추적해 주요 개선 포인트를 빠르게 찾습니다.</p>
+                    </article>
+                    <article class="card">
+                        <h3>현장 언어 맞춤</h3>
+                        <p>다국어 지원과 오프라인 모드로 현장 상황에 끊김 없이 대응합니다.</p>
+                    </article>
+                </div>
             </div>
-            <div style="margin-top: 2rem;">
-                <strong>부부가 함께 든든한 내일을 만들어갑니다.</strong><br>
-                관심 있으시면 언제든 연락주세요! 🤝✨
+        </section>
+
+        <section>
+            <div class="container">
+                <h2 class="section-title">업무 흐름을 한눈에</h2>
+                <p class="section-subtitle">체크리스트 배포부터 개선 조치 완료까지 반복 가능한 사이클을 제공합니다.</p>
+                <div class="workflow">
+                    <div class="workflow-step">
+                        <strong>1. 템플릿 제작</strong>
+                        <p>표준 점검 항목과 필수 사진을 지정합니다.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <strong>2. 현장 배포</strong>
+                        <p>현장/팀/프로젝트 별로 자동 배정됩니다.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <strong>3. 모바일 점검</strong>
+                        <p>오프라인에서도 바로 체크하고 업로드합니다.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <strong>4. 이슈 조치</strong>
+                        <p>미조치 항목을 담당자에게 지정하고 추적합니다.</p>
+                    </div>
+                    <div class="workflow-step">
+                        <strong>5. 리포트 공유</strong>
+                        <p>실시간 리포트로 협력사와 공유합니다.</p>
+                    </div>
+                </div>
             </div>
-        </footer>
-    </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <h2 class="section-title">체크리스트 미리보기</h2>
+                <p class="section-subtitle">현장에서 실제로 사용되는 체크리스트의 모습입니다.</p>
+                <div class="preview">
+                    <div class="card">
+                        <h3>현장 안전 점검</h3>
+                        <div class="checklist-item"><span>✅</span> 작업자 보호구 착용 확인</div>
+                        <div class="checklist-item"><span>✅</span> 위험 구역 접근 통제 확인</div>
+                        <div class="checklist-item"><span>⚠️</span> 출입구 안전 표지판 추가</div>
+                        <div class="checklist-item"><span>📷</span> 현장 사진 첨부 필수</div>
+                    </div>
+                    <div class="card">
+                        <h3>설비 유지보수</h3>
+                        <div class="checklist-item"><span>✅</span> 장비 가동 전 점검 완료</div>
+                        <div class="checklist-item"><span>✅</span> 이상 소음/진동 여부 확인</div>
+                        <div class="checklist-item"><span>⚠️</span> 부품 교체 예정 알림</div>
+                        <div class="checklist-item"><span>🧰</span> 작업자 서명 입력</div>
+                    </div>
+                    <div class="card">
+                        <h3>환경/위생 점검</h3>
+                        <div class="checklist-item"><span>✅</span> 폐기물 분리수거 상태</div>
+                        <div class="checklist-item"><span>✅</span> 환기 및 조명 상태</div>
+                        <div class="checklist-item"><span>⚠️</span> 소모품 보충 요청</div>
+                        <div class="checklist-item"><span>📝</span> 특이사항 메모</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="container">
+                <div class="highlight">
+                    <h2 class="section-title">현장관리자와 본사가 동시에 만족하는 운영 지표</h2>
+                    <p class="section-subtitle">현장 리더는 간단하게, 본사는 데이터를 기반으로 의사결정을 할 수 있습니다.</p>
+                    <div class="grid-3">
+                        <div>
+                            <strong>✔️ 이슈 해결 시간 35% 단축</strong>
+                            <p>미조치 항목의 책임과 기한이 명확해집니다.</p>
+                        </div>
+                        <div>
+                            <strong>✔️ 점검 누락률 0%</strong>
+                            <p>리마인더와 승인 프로세스로 점검 품질을 지킵니다.</p>
+                        </div>
+                        <div>
+                            <strong>✔️ 현장 데이터 자산화</strong>
+                            <p>누적 데이터로 개선 트렌드를 바로 분석합니다.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="demo">
+            <div class="container">
+                <div class="cta">
+                    <h2>현장 체크리스트 운영, 지금 바로 시작하세요.</h2>
+                    <p>체크리스트 템플릿 3종 + 대시보드 데모를 무료로 제공해드립니다.</p>
+                    <a class="btn btn-primary" href="mailto:hello@safetyculture-demo.com">데모 요청하기</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>SafetyCulture FieldOps · 현장 체크리스트 관리 앱 · 문의: hello@safetyculture-demo.com</p>
+        </div>
+    </footer>
 </body>
 </html>
